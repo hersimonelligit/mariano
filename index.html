@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Mariano</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1d2e">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Cuidá a Mariano: dale de comer, bañalo y dejalo jugar tranquilo.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mariano">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="arte/icono-192.png">
+<link rel="apple-touch-icon" href="arte/icono-192.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="juego">
+  <canvas id="escena" role="img" aria-label="Mariano"></canvas>
+  <header id="arriba">
+    <div id="barras">
+      <button class="barra" data-b="hambre" data-ir="cocina"><i></i><img src="arte/ico_hambre.webp" alt=""></button>
+      <button class="barra" data-b="higiene" data-ir="bano"><i></i><img src="arte/ico_higiene.webp" alt=""></button>
+      <button class="barra" data-b="energia" data-ir="pieza"><i></i><img src="arte/ico_energia.webp" alt=""></button>
+      <button class="barra" data-b="ganas" data-ir="living"><i></i><img src="arte/ico_ganas.webp" alt=""></button>
+    </div>
+    <div id="plata"><img src="arte/ico_moneda.webp" alt="Monedas"><b id="monedas">0</b></div>
+    <button id="abrirAjustes" class="redondo" aria-label="Ajustes"><img src="arte/ico_ajustes.webp" alt=""></button>
+  </header>
+  <p id="globo" role="status" aria-live="polite"></p>
+  <div id="bandeja"></div>
+  <nav id="abajo">
+    <button id="anterior" class="redondo" aria-label="Habitación anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 id="cartel"><img alt=""></h1>
+    <button id="siguiente" class="redondo" aria-label="Habitación siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+  <button id="micro" class="redondo" aria-pressed="false" aria-label="Hablarle a Mariano"><img src="arte/ico_micro.webp" alt=""></button>
+  <button id="abrirJuegos" class="redondo" aria-label="Minijuegos"><img src="arte/ico_juegos.webp" alt=""></button>
+  <img id="arrastrado" alt="" hidden>
+  <section id="juegos" aria-labelledby="tJuegos" hidden>
+    <header><h2 id="tJuegos">Minijuegos</h2><button id="cerrarJuegos" class="redondo" aria-label="Volver a la casa">✕</button></header>
+    <div id="lista"></div>
+  </section>
+  <section id="partida" aria-label="Partida" hidden>
+    <canvas id="cancha"></canvas>
+    <header id="marcador"><b id="puntos">0</b><span id="vidas" role="img"></span><span id="ganadas"><img src="arte/ico_moneda.webp" alt="Monedas ganadas"><b id="gana">0</b></span><button id="pausar" class="redondo" aria-label="Pausa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button></header>
+    <div id="panel" role="dialog" hidden></div>
+  </section>
+  <section id="inicio">
+    <img id="titulo" src="arte/txt_mariano.webp" alt="Mariano">
+    <img id="cabezon" src="arte/icono-512.png" alt="">
+    <button id="empezar" disabled>Cargando…</button>
+  </section>
+</main>
+<dialog id="ajustes" aria-labelledby="tAjustes">
+  <form method="dialog">
+    <header><h2 id="tAjustes">Ajustes</h2><button class="cerrar" aria-label="Cerrar">✕</button></header>
+    <label>Qué tan nasal<input id="nasal" type="range" min="0" max="1" step="0.05"></label>
+    <label>Volumen<input id="volumen" type="range" min="0" max="1" step="0.05"></label>
+    <h3>Grabá sus frases</h3>
+    <p>Decí cada frase con tu voz y Mariano la usa con la nariz tapada. Las grabaciones quedan en este teléfono.</p>
+    <p id="avisoGrabar" role="status"></p>
+    <ul id="frases"></ul>
+    <button type="button" id="reiniciar">Empezar de cero</button>
+  </form>
+</dialog>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
